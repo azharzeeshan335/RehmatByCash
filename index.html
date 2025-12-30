@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RehmatByCash - Digital Assets Reimagined</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                },
+                extend: {
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 0.5s ease-out forwards',
+                        slideUp: 'slideUp 0.5s ease-out forwards',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .animate-in { animation-duration: 0.5s; animation-fill-mode: both; }
+        .fade-in { animation-name: fadeIn; }
+        .slide-in-from-bottom-10 { animation-name: slideUp; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50/30 font-sans text-slate-800 selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+
+    <!-- Deposit Modal -->
+    <div id="deposit-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-blue-900/10 backdrop-blur-md transition-opacity duration-300">
+        <div class="bg-white w-full max-w-md rounded-[3rem] p-10 shadow-[0_32px_64px_rgba(0,0,0,0.1)] border border-slate-100 flex flex-col max-h-[90vh] animate-in fade-in slide-in-from-bottom-10">
+            <div class="flex justify-between items-center mb-8 shrink-0">
+                <div class="flex items-center gap-4">
+                    <div class="p-4 bg-blue-50 rounded-2xl">
+                        <i data-lucide="wallet" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight">Add Funds</h3>
+                </div>
+                <button onclick="toggleModal(false)" class="p-3 hover:bg-slate-50 rounded-full text-slate-400 transition-colors">
+                    <i data-lucide="arrow-left" class="w-6 h-6 rotate-90"></i>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto pr-2 space-y-8 custom-scrollbar">
+                <div class="p-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-[2.5rem] relative overflow-hidden group shrink-0 text-white shadow-xl shadow-blue-200">
+                    <div class="absolute top-0 right-0 p-8 flex flex-col items-center gap-3 opacity-20">
+                        <i data-lucide="check-circle-2" class="w-20 h-20"></i>
+                    </div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.3em] mb-4 opacity-80">Easypaisa Verified Account</p>
+                    <p class="text-3xl font-black tracking-tighter">+92 335 4610286</p>
+                    <p class="text-xs mt-6 font-bold opacity-70">Anees Digital Excellence</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex gap-4 items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-white shadow-sm text-blue-600 flex items-center justify-center shrink-0 text-xs font-black border border-slate-100">1</div>
+                        <p class="text-sm text-slate-600 font-bold">Enter the account number in your app.</p>
+                    </div>
+                    <div class="flex gap-4 items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-white shadow-sm text-blue-600 flex items-center justify-center shrink-0 text-xs font-black border border-slate-100">2</div>
+                        <p class="text-sm text-slate-600 font-bold">Specify the amount for the desired tier.</p>
+                    </div>
+                    <div class="flex gap-4 items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-white shadow-sm text-blue-600 flex items-center justify-center shrink-0 text-xs font-black border border-slate-100">3</div>
+                        <p class="text-sm text-slate-600 font-bold">Capture the digital receipt/screenshot.</p>
+                    </div>
+                    <div class="flex gap-4 items-center p-5 bg-slate-50 rounded-2xl border border-slate-100 group hover:border-blue-200 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-white shadow-sm text-blue-600 flex items-center justify-center shrink-0 text-xs font-black border border-slate-100">4</div>
+                        <p class="text-sm text-slate-600 font-bold">Submit proof via WhatsApp for activation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-10 shrink-0">
+                <a href="https://wa.me/923354610286" target="_blank" rel="noopener noreferrer" class="w-full py-6 bg-slate-900 text-white font-black rounded-[2rem] hover:bg-blue-600 transition-all shadow-xl flex items-center justify-center gap-3 text-xs uppercase tracking-widest active:scale-[0.98]">
+                    <i data-lucide="send" class="w-5 h-5"></i> Submit Proof
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-2xl border-b border-slate-100 shadow-sm transition-all h-24 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-between gap-12">
+            <div class="flex items-center gap-4 cursor-pointer group shrink-0" onclick="setView('browse')">
+                <div class="relative group flex items-center justify-center">
+                    <div class="absolute -inset-2 bg-blue-400/20 rounded-full blur-xl group-hover:bg-blue-400/40 transition duration-500"></div>
+                    <div class="relative w-14 h-14 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex items-center justify-center overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 5L34 32H26L20 20L14 32H6L20 5Z" fill="url(#bright-grad)" />
+                            <path d="M20 12L24 20H16L20 12Z" fill="white" fill-opacity="0.4" />
+                            <defs>
+                                <linearGradient id="bright-grad" x1="6" y1="5" x2="34" y2="32" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#3b82f6" />
+                                    <stop offset="1" stop-color="#06b6d4" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="text-2xl font-black text-slate-900 tracking-tighter block leading-none">REHMATBYCASH</span>
+                    <span class="text-[9px] font-black text-blue-600 uppercase tracking-[0.15em] block mt-1.5 opacity-90">Web Designer Anees DIGITAL excellence</span>
+                </div>
+            </div>
+
+            <div class="flex-1 max-w-xl relative group">
+                <div class="absolute inset-y-0 left-5 flex items-center pointer-events-none">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-blue-600 transition-colors"></i>
+                </div>
+                <input type="text" id="search-input" placeholder="Search assets..." class="w-full pl-16 pr-8 py-5 bg-slate-50 border border-slate-100 rounded-[2.2rem] focus:ring-4 focus:ring-blue-500/5 focus:border-blue-400 focus:bg-white transition-all text-sm font-bold text-slate-900" />
+            </div>
+
+            <div class="flex items-center gap-5">
+                <button onclick="toggleModal(true)" class="flex items-center gap-3 px-8 py-5 bg-slate-900 text-white rounded-[1.8rem] font-black text-[11px] hover:bg-blue-600 transition-all shadow-xl shadow-slate-200 uppercase tracking-widest">
+                    <i data-lucide="wallet" class="w-5 h-5"></i> $0.00
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="relative min-h-[calc(100vh-128px)]"></main>
+
+    <footer class="bg-white py-24 mt-20 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-10 grid grid-cols-1 md:grid-cols-4 gap-20">
+            <div class="col-span-1 md:col-span-2 space-y-10">
+                <div class="flex items-center gap-6">
+                    <div class="relative w-10 h-10 bg-white rounded-xl shadow-sm border border-slate-100 flex items-center justify-center overflow-hidden">
+                        <svg width="24" height="24" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 5L34 32H26L20 20L14 32H6L20 5Z" fill="#3b82f6" />
+                        </svg>
+                    </div>
+                    <span class="text-3xl font-black text-slate-900 tracking-tighter">REHMATBYCASH</span>
+                </div>
+                <p class="text-slate-400 text-xl font-medium max-w-md leading-relaxed">Premium digital solutions for the next generation of online architecture.</p>
+            </div>
+            <div class="space-y-8">
+                <h4 class="text-[11px] font-black text-slate-900 uppercase tracking-[0.4em]">Support</h4>
+                <div class="space-y-4">
+                    <p class="text-base font-black text-slate-900 flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500"></i> WhatsApp Verified</p>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-loose">Instant asset delivery via secure cloud transfer.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const CATEGORIES = [
+            { id: 'silver', name: 'Silver', icon: '🥈', color: 'bg-slate-50', textColor: 'text-slate-600', borderColor: 'border-slate-200' },
+            { id: 'silver-pro', name: 'Silver Pro', icon: '⚡', color: 'bg-blue-50', textColor: 'text-blue-600', borderColor: 'border-blue-200' },
+            { id: 'gold', name: 'Gold', icon: '🥇', color: 'bg-amber-50', textColor: 'text-amber-600', borderColor: 'border-amber-200' },
+            { id: 'gold-pro', name: 'Gold Pro', icon: '🏆', color: 'bg-orange-50', textColor: 'text-orange-600', borderColor: 'border-orange-200' },
+            { id: 'diamond', name: 'Diamond', icon: '💎', color: 'bg-cyan-50', textColor: 'text-cyan-600', borderColor: 'border-cyan-200' },
+            { id: 'diamond-pro', name: 'Diamond Pro', icon: '✨', color: 'bg-purple-50', textColor: 'text-purple-600', borderColor: 'border-purple-200' },
+            { id: 'diamond-max', name: 'Diamond Pro Max', icon: '🌌', color: 'bg-indigo-600', textColor: 'text-white', borderColor: 'border-indigo-400' },
+        ];
+
+        const INITIAL_LISTINGS = [
+            { 
+                id: 8, 
+                title: "Diamond Pro Max Package", 
+                price: 150000, 
+                currency: "PKR", 
+                category: "diamond-max", 
+                location: "Exclusive", 
+                time: "New", 
+                description: "The ultimate investment tier for high-volume wealth building. Our Diamond Pro Max package offers the highest daily yield and total ROI in the ecosystem.", 
+                earnings: { daily: 8500, duration: 60, total: 510000 },
+                image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=800", 
+                seller: "Anees Digital", 
+                phone: "+92 3354610286" 
+            },
+            { 
+                id: 12, 
+                title: "Gold Pro Package", 
+                price: 8900, 
+                currency: "PKR",
+                category: "gold-pro", 
+                location: "National", 
+                time: "Hot", 
+                description: "Our high-yield flagship package. The Gold Pro tier is engineered for serious wealth building with maximum daily throughput.", 
+                earnings: { daily: 620, duration: 60, total: 37200 },
+                image: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=800", 
+                seller: "RehmatByCash Official", 
+                phone: "+92 3354610286" 
+            },
+            { 
+                id: 11, 
+                title: "Gold Package Plan", 
+                price: 1550, 
+                currency: "PKR",
+                category: "gold", 
+                location: "National", 
+                time: "Hot", 
+                description: "Step into the Gold tier for premium returns. Designed for ambitious users wanting to maximize their passive income stream.", 
+                earnings: { daily: 250, duration: 60, total: 15000 },
+                image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&q=80&w=800", 
+                seller: "RehmatByCash Official", 
+                phone: "+92 3354610286" 
+            },
+            { 
+                id: 10, 
+                title: "Silver Pro Package", 
+                price: 1000, 
+                currency: "PKR",
+                category: "silver-pro", 
+                location: "National", 
+                time: "Hot", 
+                description: "Upgrade your earning potential with the Silver Pro Package. High yield returns for steady growth.", 
+                earnings: { daily: 170, duration: 60, total: 10200 },
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800", 
+                seller: "RehmatByCash Official", 
+                phone: "+92 3354610286" 
+            },
+            { 
+                id: 9, 
+                title: "Silver Package Plan", 
+                price: 400, 
+                currency: "PKR",
+                category: "silver", 
+                location: "National", 
+                time: "New", 
+                description: "Start your earning journey with the Silver Package. A low-risk entry point for consistent daily returns.", 
+                earnings: { daily: 75, duration: 60, total: 4500 },
+                image: "https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?auto=format&fit=crop&q=80&w=800", 
+                seller: "RehmatByCash Official", 
+                phone: "+92 3354610286" 
+            }
+        ];
+
+        let currentView = 'browse';
+        let searchQuery = '';
+        let selectedCategoryId = null;
+        let selectedListing = null;
+
+        const mainContent = document.getElementById('main-content');
+        const searchInput = document.getElementById('search-input');
+        const depositModal = document.getElementById('deposit-modal');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderView();
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                if(currentView !== 'browse') setView('browse');
+                else renderBrowseView();
+            });
+        });
+
+        function setView(viewName, listingId = null) {
+            currentView = viewName;
+            if (listingId) selectedListing = INITIAL_LISTINGS.find(item => item.id === listingId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderView();
+        }
+
+        function toggleModal(show) {
+            depositModal.classList.toggle('hidden', !show);
+            depositModal.classList.toggle('flex', show);
+        }
+
+        function setCategory(id) {
+            selectedCategoryId = id;
+            renderBrowseView();
+        }
+
+        function renderView() {
+            if (currentView === 'browse') renderBrowseView();
+            else if (currentView === 'details' && selectedListing) renderDetailsView();
+            lucide.createIcons();
+        }
+
+        function renderBrowseView() {
+            const listings = INITIAL_LISTINGS.filter(item => {
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+                const matchesCategory = selectedCategoryId ? item.category === selectedCategoryId : true;
+                return matchesSearch && matchesCategory;
+            });
+
+            let categoriesHTML = `<button onclick="setCategory(null)" class="px-10 py-5 rounded-[1.8rem] text-[10px] font-black transition-all border uppercase tracking-widest ${!selectedCategoryId ? 'bg-blue-600 text-white border-blue-500 shadow-xl shadow-blue-500/20' : 'bg-white text-slate-500 border-slate-100'}">All Assets</button>`;
+            CATEGORIES.forEach(cat => {
+                const isActive = selectedCategoryId === cat.id;
+                categoriesHTML += `<button onclick="setCategory('${cat.id}')" class="flex items-center gap-3 px-10 py-5 rounded-[1.8rem] text-[10px] font-black transition-all border uppercase tracking-widest ${isActive ? 'bg-blue-600 text-white border-blue-500 shadow-xl shadow-blue-500/20' : 'bg-white text-slate-500 border-slate-100'}"><span class="text-lg">${cat.icon}</span>${cat.name}</button>`;
+            });
+
+            let gridHTML = listings.length === 0 ? `<div class="col-span-full text-center py-20 text-slate-400 font-bold">No assets found.</div>` : '';
+            listings.forEach((item, idx) => {
+                const cat = CATEGORIES.find(c => c.id === item.category);
+                gridHTML += `
+                    <div onclick="setView('details', ${item.id})" class="group bg-white rounded-[3rem] border border-slate-100 p-4 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] transition-all duration-700 cursor-pointer animate-in fade-in slide-in-from-bottom-10" style="animation-delay: ${idx * 100}ms">
+                        <div class="relative aspect-[1.1] overflow-hidden rounded-[2.5rem]">
+                            <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" />
+                            <div class="absolute top-6 left-6"><span class="px-5 py-2.5 rounded-2xl text-[9px] font-black uppercase tracking-widest shadow-2xl border ${cat.color} ${cat.textColor} ${cat.borderColor}">${cat.name}</span></div>
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-slate-900 font-black text-xl leading-tight group-hover:text-blue-600 transition-colors pr-4">${item.title}</h3>
+                                <span class="text-2xl font-black text-slate-900 tracking-tighter">Rs.${item.price.toLocaleString()}</span>
+                            </div>
+                            <div class="bg-blue-50/50 rounded-2xl p-4 flex justify-between items-center">
+                                <span class="text-[10px] font-black uppercase text-blue-600">Daily Earning</span>
+                                <span class="text-xs font-black text-blue-700">Rs. ${item.earnings.daily}/day</span>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+
+            mainContent.innerHTML = `
+                <div class="max-w-7xl mx-auto px-6 py-12">
+                    <section class="relative overflow-hidden rounded-[4rem] bg-white border border-slate-100 p-12 lg:p-24 shadow-[0_20px_50px_rgba(0,0,0,0.03)] mb-16">
+                        <div class="relative z-10 max-w-3xl space-y-10">
+                            <h1 class="text-6xl lg:text-8xl font-black tracking-tight leading-[0.9] text-slate-900">Digital Assets <br/> <span class="text-blue-600">Reimagined.</span></h1>
+                            <p class="text-xl text-slate-500 font-medium max-w-xl leading-relaxed">Access the world's most sophisticated income architectures with instantaneous activation.</p>
+                            <button onclick="toggleModal(true)" class="px-12 py-6 bg-blue-600 text-white rounded-[2rem] font-black text-xs uppercase tracking-widest hover:scale-105 transition-all shadow-2xl shadow-blue-500/30 flex items-center gap-4"><i data-lucide="wallet" class="w-5 h-5"></i> Add Balance</button>
+                        </div>
+                    </section>
+                    <div class="flex gap-4 overflow-x-auto pb-6 hide-scrollbar mb-16">${categoriesHTML}</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">${gridHTML}</div>
+                </div>`;
+            lucide.createIcons();
+        }
+
+        function renderDetailsView() {
+            const cat = CATEGORIES.find(c => c.id === selectedListing.category);
+            mainContent.innerHTML = `
+                <div class="max-w-7xl mx-auto px-6 py-16 animate-in fade-in slide-in-from-bottom-8">
+                    <button onclick="setView('browse')" class="group flex items-center gap-4 text-slate-400 hover:text-blue-600 font-black text-[10px] uppercase tracking-[0.4em] mb-12"><i data-lucide="arrow-left" class="w-5 h-5"></i> Back to library</button>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+                        <div class="lg:col-span-7 space-y-12">
+                            <div class="relative rounded-[3.5rem] overflow-hidden shadow-2xl border border-slate-100"><img src="${selectedListing.image}" class="w-full h-auto aspect-[16/10] object-cover" /></div>
+                            <div class="bg-white rounded-[3.5rem] p-12 border border-slate-100">
+                                <h2 class="text-3xl font-black text-slate-900 tracking-tight mb-6">Investment Strategy</h2>
+                                <p class="text-slate-500 text-xl font-medium mb-12">${selectedListing.description}</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="p-10 bg-slate-900 rounded-[2.5rem] text-white">
+                                        <span class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Daily Profit</span>
+                                        <div class="text-4xl font-black mt-4">Rs. ${selectedListing.earnings.daily}</div>
+                                    </div>
+                                    <div class="p-10 bg-blue-600 rounded-[2.5rem] text-white">
+                                        <span class="text-[10px] font-black uppercase text-blue-200 tracking-widest">Total Return</span>
+                                        <div class="text-4xl font-black mt-4">Rs. ${selectedListing.earnings.total}</div>
+                                        <p class="text-xs mt-2 opacity-80">Cycle: ${selectedListing.earnings.duration} Days</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="bg-white rounded-[3.5rem] p-12 border border-slate-100 shadow-xl space-y-12 sticky top-40">
+                                <h1 class="text-5xl font-black text-slate-900">Rs. ${selectedListing.price.toLocaleString()}</h1>
+                                <div class="space-y-4">
+                                    <h3 class="text-3xl font-black text-slate-900">${selectedListing.title}</h3>
+                                    <span class="px-6 py-3 rounded-2xl border ${cat.color} ${cat.textColor} ${cat.borderColor} text-[10px] font-black uppercase tracking-widest inline-block">${cat.name}</span>
+                                </div>
+                                <button onclick="toggleModal(true)" class="w-full py-7 bg-blue-600 text-white font-black rounded-[2.5rem] shadow-2xl uppercase tracking-widest text-[11px] flex items-center justify-center gap-4">Invest in Package</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
